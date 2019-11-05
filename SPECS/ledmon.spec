@@ -1,14 +1,16 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.90
-Release: 3%{?dist}
+Version: 0.92
+Release: 7%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://github.com/intel/ledmon
 Source0: https://github.com/intel/ledmon/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 Patch0: ledmon_cflags.patch
-Patch1: ledmon-raid-led.patch
+Patch1: 0001-fix-segfault-when-a-value-is-missing-from-ibpi_str.patch
+Patch2: 0002-fix-the-_ledmon_status-function.patch
+Patch3: 0003-use-proper-format-string-with-syslog.patch
 BuildRequires: perl-interpreter perl-podlators
 BuildRequires: sg3_utils-devel
 # Needed for the udev dependency.
@@ -28,6 +30,8 @@ use this application.
 %setup -q
 %patch0 -p1 -b .cflags
 %patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 # can't use smp_flags because -j4 makes the build fail
@@ -43,6 +47,27 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_mandir}/*/*
 
 %changelog
+* Tue Jun  4 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-7
+- tests: fix tests (#1681030)
+
+* Tue Jun  4 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-6
+- tests: fix tests (#1681030)
+
+* Mon Jun  3 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-5
+- tests: skip tests on unsupported devices (#1681030)
+
+* Mon May 27 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-4
+- fix the _ledmon_status() function (#1681030)
+
+* Mon May 20 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-3
+- tests: fix segfault when a value is missing from ibpi_str[] (#1681030)
+
+* Mon May  6 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-2
+- tests: add PURPOSE target (#1681030)
+
+* Mon Apr 15 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-1
+- update to 0.92 (#1661204)
+
 * Fri Feb 15 2019 Jan Synáček <jsynacek@redhat.com> - 0.90-3
 - LEDs do not work properly during migration (#1669232)
 
