@@ -1,18 +1,19 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.92
-Release: 7%{?dist}
+Version: 0.93
+Release: 1%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://github.com/intel/ledmon
 Source0: https://github.com/intel/ledmon/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
-Patch0: ledmon_cflags.patch
-Patch1: 0001-fix-segfault-when-a-value-is-missing-from-ibpi_str.patch
-Patch2: 0002-fix-the-_ledmon_status-function.patch
-Patch3: 0003-use-proper-format-string-with-syslog.patch
+Patch1: 0001-ledmon_paths_in_systemd_service_file_are_generated.patch
+Patch2: 0002-smp_fix_the_activity_indicator_states.patch
+Patch3: 0003-amd_sgpio_correct_use_of_packed_structs.patch
+Patch4: 0004-dont_build_with_werror.patch
 BuildRequires: perl-interpreter perl-podlators
 BuildRequires: sg3_utils-devel
+BuildRequires: autoconf, automake
 # Needed for the udev dependency.
 BuildRequires: systemd-devel
 Obsoletes: ledctl = 0.1-1
@@ -28,14 +29,17 @@ use this application.
 
 %prep
 %setup -q
-%patch0 -p1 -b .cflags
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 %build
 # can't use smp_flags because -j4 makes the build fail
-make CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
+#make CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
+sh autogen.sh
+%configure --enable-systemd=yes
+make
 
 %install
 make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUILD_ROOT/%{_sbindir} MANDIR=$RPM_BUILD_ROOT%{_mandir}
@@ -45,8 +49,12 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_sbindir}/ledctl
 %{_sbindir}/ledmon
 %{_mandir}/*/*
+%{_unitdir}/ledmon.service
 
 %changelog
+* Tue Dec 10 2019 Jan Synáček <jsynacek@redhat.com> - 0.93-1
+- update to 0.93 (#1721928)
+
 * Tue Jun  4 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-7
 - tests: fix tests (#1681030)
 
