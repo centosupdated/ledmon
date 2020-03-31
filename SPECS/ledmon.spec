@@ -1,6 +1,6 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.90
+Version: 0.92
 Release: 1%{?dist}
 License: GPLv2+
 Group: Applications/System
@@ -39,6 +39,9 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_mandir}/*/*
 
 %changelog
+* Wed Jul 31 2019 Jan Synáček <jsynacek@redhat.com> - 0.92-1
+- Update to 0.92 (#1636942)
+
 * Wed Jun 13 2018 Jan Synáček <jsynacek@redhat.com> - 0.90-1
 - Update to 0.90 (#1494473)
 
