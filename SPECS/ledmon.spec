@@ -1,18 +1,15 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.93
+Version: 0.94
 Release: 1%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://github.com/intel/ledmon
 Source0: https://github.com/intel/ledmon/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
-Patch1: 0001-ledmon_paths_in_systemd_service_file_are_generated.patch
-Patch2: 0002-smp_fix_the_activity_indicator_states.patch
-Patch3: 0003-amd_sgpio_correct_use_of_packed_structs.patch
-Patch4: 0004-dont_build_with_werror.patch
 BuildRequires: perl-interpreter perl-podlators
 BuildRequires: sg3_utils-devel
+BuildRequires: pciutils-devel
 BuildRequires: autoconf, automake
 # Needed for the udev dependency.
 BuildRequires: systemd-devel
@@ -29,10 +26,6 @@ use this application.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
 
 %build
 # can't use smp_flags because -j4 makes the build fail
@@ -52,6 +45,9 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_unitdir}/ledmon.service
 
 %changelog
+* Mon Feb 17 2020 Jan Synáček <jsynacek@redhat.com> - 0.94-1
+- update to 0.94 (#1780521)
+
 * Tue Dec 10 2019 Jan Synáček <jsynacek@redhat.com> - 0.93-1
 - update to 0.93 (#1721928)
 
