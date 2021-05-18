@@ -1,6 +1,6 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.94
+Version: 0.95
 Release: 1%{?dist}
 License: GPLv2+
 Group: Applications/System
@@ -38,13 +38,19 @@ make
 make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUILD_ROOT/%{_sbindir} MANDIR=$RPM_BUILD_ROOT%{_mandir}
 
 %files
-%doc README COPYING
+%doc README.md COPYING
 %{_sbindir}/ledctl
 %{_sbindir}/ledmon
 %{_mandir}/*/*
 %{_unitdir}/ledmon.service
 
 %changelog
+* Mon Jan 18 2021 Jan Macku <jamacku@redhat.com> - 0.95-1
+- update to 0.95 (#1841501)
+
+* Thu Jan 14 2021 Jan Macku <jamacku@redhat.com> - 0.94-2
+- tests: fix test to run on reverse depedency pipeline (#1912591)
+
 * Mon Feb 17 2020 Jan Synáček <jsynacek@redhat.com> - 0.94-1
 - update to 0.94 (#1780521)
 
