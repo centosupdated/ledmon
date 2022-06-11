@@ -1,6 +1,6 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.95
+Version: 0.96
 Release: 1%{?dist}
 License: GPLv2+
 Group: Applications/System
@@ -45,6 +45,9 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_unitdir}/ledmon.service
 
 %changelog
+* Wed Jun 01 2022 Jan Macku <jamacku@redhat.com> - 0.96-1
+- update to 0.96 (#2041713)
+
 * Mon Jan 18 2021 Jan Macku <jamacku@redhat.com> - 0.95-1
 - update to 0.95 (#1841501)
 
