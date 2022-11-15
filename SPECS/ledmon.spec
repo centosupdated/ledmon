@@ -1,7 +1,7 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
-Version: 0.95
-Release: 6%{?dist}
+Version: 0.96
+Release: 4%{?dist}
 License: GPLv2+
 URL: https://github.com/intel/ledmon
 Source0: https://github.com/intel/ledmon/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -14,6 +14,8 @@ BuildRequires: autoconf automake
 BuildRequires: gcc make
 # Needed for the udev dependency.
 BuildRequires: systemd-devel
+BuildRequires: systemd-rpm-macros
+
 Obsoletes: ledctl = 0.1-1
 Provides: ledctl = %{version}-%{release}
 Requires: sg3_utils-libs
@@ -39,6 +41,15 @@ make
 %install
 %make_install SBIN_DIR=$RPM_BUILD_ROOT/%{_sbindir} MANDIR=$RPM_BUILD_ROOT%{_mandir}
 
+%post
+%systemd_post ledmon.service
+
+%preun
+%systemd_preun ledmon.service
+
+%postun
+%systemd_postun_with_restart ledmon.service
+
 %files
 %doc README.md COPYING
 %{_sbindir}/ledctl
@@ -47,9 +58,21 @@ make
 %{_unitdir}/ledmon.service
 
 %changelog
+* Mon Jun 27 2022 Jan Macku <jamacku@redhat.com> - 0.96-4
+- Use systemd-rpm-macros to handle ledmon.service (#2073332)
+
+* Wed Jun 01 2022 Jan Macku <jamacku@redhat.com> - 0.96-3
+- Add tests
+
+* Wed Jun 01 2022 Jan Macku <jamacku@redhat.com> - 0.96-2
+- Rename gating.yml to gating.yaml
+
+* Wed Jun 01 2022 Jan Macku <jamacku@redhat.com> - 0.96-1
+- update to 0.96 (#2042273)
+- Add gating.yml
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.95-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
 
 * Thu May 27 2021 Tomas Bzatek <tbzatek@redhat.com> - 0.95-5
 - Rebuilt for sg3_utils 1.47 (#1955156)
