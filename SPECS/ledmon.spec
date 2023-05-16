@@ -1,11 +1,13 @@
 Summary: Enclosure LED Utilities
 Name: ledmon
 Version: 0.96
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://github.com/intel/ledmon
 Source0: https://github.com/intel/ledmon/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+
+Patch0: ipmi-avoid-error-messages-on-non-dell-platforms.patch
 
 BuildRequires: perl-interpreter perl-podlators
 BuildRequires: sg3_utils-devel
@@ -28,6 +30,7 @@ use this application.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 # can't use smp_flags because -j4 makes the build fail
@@ -56,6 +59,9 @@ make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT SBIN_DIR=$RPM_BUI
 %{_unitdir}/ledmon.service
 
 %changelog
+* Tue Nov 29 2022 Jan Macku <jamacku@redhat.com> - 0.96-3
+- Decrease log level of IPMI messages (#2148944)
+
 * Mon Jun 27 2022 Jan Macku <jamacku@redhat.com> - 0.96-2
 - Use systemd-rpm-macros to handle ledmon.service (#2073331)
 
